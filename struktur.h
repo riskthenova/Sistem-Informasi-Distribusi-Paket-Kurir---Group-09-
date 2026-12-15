@@ -57,8 +57,8 @@ struct Riwayat {
     int jumlah;
 };
 
-inline Kurir*    headKurir = nullptr;
-inline Antrean   antrean   = {nullptr, nullptr, 0};
-inline NodeBST*  rootBST   = nullptr;
-inline Riwayat   riwayat   = {nullptr, 0};
+Kurir*    headKurir = nullptr;
+Antrean   antrean   = {nullptr, nullptr, 0};
+NodeBST*  rootBST   = nullptr;
+Riwayat   riwayat   = {nullptr, 0};
 #endif

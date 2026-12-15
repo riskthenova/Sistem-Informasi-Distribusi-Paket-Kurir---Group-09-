@@ -3,7 +3,7 @@
 #include "struktur.h"
 #include "mll.h"
 
-inline void tampilStatistik() {
+void tampilStatistik() {
     judul("STATISTIK SISTEM");
 
     int diterima = 0;

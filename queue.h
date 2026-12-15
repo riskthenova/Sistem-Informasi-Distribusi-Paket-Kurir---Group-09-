@@ -3,7 +3,7 @@
 #include "struktur.h"
 #include "ui.h"
 
-inline void enqueue(const string& resi, const string& penerima, const string& alamat,
+void enqueue(const string& resi, const string& penerima, const string& alamat,
                     const string& wilayah, float berat) {
     NodeAntrean* baru = new NodeAntrean{resi, penerima, alamat, wilayah, berat, nullptr};
     if (!antrean.tail) antrean.head = antrean.tail = baru;
@@ -11,7 +11,7 @@ inline void enqueue(const string& resi, const string& penerima, const string& al
     antrean.jumlah++;
 }
 
-inline bool dequeue(NodeAntrean& tempData) {
+bool dequeue(NodeAntrean& tempData) {
     if (!antrean.head) return false;
     NodeAntrean* h = antrean.head;
     tempData = *h;
@@ -23,21 +23,21 @@ inline bool dequeue(NodeAntrean& tempData) {
     return true;
 }
 
-inline NodeAntrean* peek() { return antrean.head; }
+NodeAntrean* peek() { return antrean.head; }
 
-inline int posisiAntrean(const string& resi) {
+int posisiAntrean(const string& resi) {
     int i = 1;
     for (NodeAntrean* n = antrean.head; n; n = n->next, i++)
         if (n->resi == resi) return i;
     return 0;
 }
 
-inline void pindahKeBelakang() {
+void pindahKeBelakang() {
     NodeAntrean t{};
     if (dequeue(t)) enqueue(t.resi, t.penerima, t.alamat, t.wilayah, t.berat);
 }
 
-inline void tampilAntrean() {
+void tampilAntrean() {
     if (!antrean.head) { cout << "Antrean kosong.\n"; return; }
     cout << left << setw(5) << "NO" << setw(10) << "RESI" << setw(14) << "PENERIMA"
          << setw(14) << "WILAYAH" << "BERAT\n";
@@ -54,7 +54,7 @@ inline void tampilAntrean() {
     cout << "TOTAL ANTREAN: " << antrean.jumlah << "\n";
 }
 
-inline void bebaskanAntrean() {
+void bebaskanAntrean() {
     NodeAntrean t{};
     while (dequeue(t)) {}
 }

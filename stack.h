@@ -3,22 +3,22 @@
 #include "struktur.h"
 #include "ui.h"
 
-inline void pushRiwayat(const string& resi, const string& lama, const string& baru,
+void pushRiwayat(const string& resi, const string& lama, const string& baru,
                         const string& catatan) {
     NodeRiwayat* n = new NodeRiwayat{resi, lama, baru, waktuSekarang(), catatan, riwayat.top};
     riwayat.top = n;
     riwayat.jumlah++;
 }
 
-inline NodeRiwayat* peekRiwayat() { return riwayat.top; }
+NodeRiwayat* peekRiwayat() { return riwayat.top; }
 
-inline NodeRiwayat* cariRiwayat(const string& resi, const string& statusBaru = "") {
+NodeRiwayat* cariRiwayat(const string& resi, const string& statusBaru = "") {
     for (NodeRiwayat* n = riwayat.top; n; n = n->next)
         if (n->resi == resi && (statusBaru.empty() || n->statusBaru == statusBaru)) return n;
     return nullptr;
 }
 
-inline void tampilRiwayat() {
+void tampilRiwayat() {
     if (!riwayat.top) { cout << "Riwayat masih kosong.\n"; return; }
     cout << "(urut dari TOP = perubahan paling baru)\n";
     cout << left << setw(5) << "NO" << setw(9) << "RESI" << setw(11) << "LAMA"
@@ -32,7 +32,7 @@ inline void tampilRiwayat() {
     cout << "TOTAL RIWAYAT: " << riwayat.jumlah << "\n";
 }
 
-inline void bebaskanRiwayat() {
+void bebaskanRiwayat() {
     while (riwayat.top) {
         NodeRiwayat* t = riwayat.top;
         riwayat.top = t->next;

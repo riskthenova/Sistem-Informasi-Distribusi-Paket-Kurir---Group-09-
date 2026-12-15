@@ -8,36 +8,36 @@
 #include <cstdlib>
 using namespace std;
 
-inline void garis(char c = '-', int n = 70) { cout << string(n, c) << "\n"; }
+void garis(char c = '-', int n = 70) { cout << string(n, c) << "\n"; }
 
-inline void judul(const string& t) {
+void judul(const string& t) {
     cout << "\n";
     garis('=');
     cout << "  " << t << "\n";
     garis('=');
 }
 
-inline void jeda() {
+void jeda() {
     cout << "\nTekan Enter untuk lanjut...";
     string s;
     getline(cin, s);
 }
 
-inline string besar(string s) {
+string besar(string s) {
     for (char& c : s) c = toupper((unsigned char)c);
     return s;
 }
 
-inline string trim(const string& s) {
+string trim(const string& s) {
     size_t a = s.find_first_not_of(" \t\r\n");
     if (a == string::npos) return "";
     size_t b = s.find_last_not_of(" \t\r\n");
     return s.substr(a, b - a + 1);
 }
 
-inline bool sama(const string& a, const string& b) { return besar(a) == besar(b); }
+bool sama(const string& a, const string& b) { return besar(a) == besar(b); }
 
-inline string bacaTeks(const string& label, bool bolehKosong = false) {
+string bacaTeks(const string& label, bool bolehKosong = false) {
     while (true) {
         cout << label << ": ";
         string s;
@@ -48,7 +48,7 @@ inline string bacaTeks(const string& label, bool bolehKosong = false) {
     }
 }
 
-inline int bacaInt(const string& label, int mn, int mx) {
+int bacaInt(const string& label, int mn, int mx) {
     while (true) {
         string s = bacaTeks(label);
         try {
@@ -60,7 +60,7 @@ inline int bacaInt(const string& label, int mn, int mx) {
     }
 }
 
-inline float bacaFloat(const string& label) {
+float bacaFloat(const string& label) {
     while (true) {
         string s = bacaTeks(label);
         try {
@@ -72,7 +72,7 @@ inline float bacaFloat(const string& label) {
     }
 }
 
-inline bool bacaYN(const string& label) {
+bool bacaYN(const string& label) {
     while (true) {
         string s = besar(bacaTeks(label + " [y/n]"));
         if (s == "Y") return true;
@@ -81,7 +81,7 @@ inline bool bacaYN(const string& label) {
     }
 }
 
-inline string waktuSekarang() {
+string waktuSekarang() {
     time_t t = time(nullptr);
     char buf[32];
     strftime(buf, sizeof buf, "%d-%m-%Y %H:%M", localtime(&t));

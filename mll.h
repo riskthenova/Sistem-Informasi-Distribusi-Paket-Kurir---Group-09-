@@ -3,13 +3,13 @@
 #include "struktur.h"
 #include "ui.h"
 
-inline Kurir* cariKurir(const string& id) {
+Kurir* cariKurir(const string& id) {
     for (Kurir* k = headKurir; k; k = k->next)
         if (sama(k->id, id)) return k;
     return nullptr;
 }
 
-inline void tambahKurir(const string& id, const string& nama,
+void tambahKurir(const string& id, const string& nama,
                         const string& wilayah, const string& status) {
     Kurir* baru = new Kurir{besar(id), nama, wilayah, status, nullptr, nullptr};
     if (!headKurir) { headKurir = baru; return; }
@@ -18,7 +18,7 @@ inline void tambahKurir(const string& id, const string& nama,
     t->next = baru;
 }
 
-inline void hapusNodeKurir(Kurir* target) {
+void hapusNodeKurir(Kurir* target) {
     if (headKurir == target) headKurir = target->next;
     else {
         Kurir* p = headKurir;
@@ -28,25 +28,25 @@ inline void hapusNodeKurir(Kurir* target) {
     delete target;
 }
 
-inline int jumlahKurir() {
+int jumlahKurir() {
     int n = 0;
     for (Kurir* k = headKurir; k; k = k->next) n++;
     return n;
 }
 
-inline int jumlahPaket(const Kurir* k) {
+int jumlahPaket(const Kurir* k) {
     int n = 0;
     for (Paket* p = k->firstChild; p; p = p->next) n++;
     return n;
 }
 
-inline float totalBerat(const Kurir* k) {
+float totalBerat(const Kurir* k) {
     float t = 0;
     for (Paket* p = k->firstChild; p; p = p->next) t += p->berat;
     return t;
 }
 
-inline Paket* tambahPaket(Kurir* k, const NodeAntrean& d) {
+Paket* tambahPaket(Kurir* k, const NodeAntrean& d) {
     Paket* baru = new Paket{d.resi, d.penerima, d.alamat, d.wilayah,
                             ST_DIPROSES, d.berat, nullptr};
     if (!k->firstChild) k->firstChild = baru;
@@ -58,7 +58,7 @@ inline Paket* tambahPaket(Kurir* k, const NodeAntrean& d) {
     return baru;
 }
 
-inline void hapusPaket(Kurir* k, const string& resi) {
+void hapusPaket(Kurir* k, const string& resi) {
     Paket* prev = nullptr;
     for (Paket* p = k->firstChild; p; prev = p, p = p->next) {
         if (p->resi == resi) {
@@ -70,7 +70,7 @@ inline void hapusPaket(Kurir* k, const string& resi) {
     }
 }
 
-inline void tampilDaftarKurir() {
+void tampilDaftarKurir() {
     if (!headKurir) { cout << "Belum ada data kurir.\n"; return; }
     cout << left << setw(8) << "ID" << setw(16) << "NAMA" << setw(16) << "WILAYAH"
          << setw(11) << "STATUS" << "PAKET\n";
@@ -82,7 +82,7 @@ inline void tampilDaftarKurir() {
     cout << "TOTAL KURIR: " << jumlahKurir() << "\n";
 }
 
-inline void tampilDetailKurir() {
+void tampilDetailKurir() {
     if (!headKurir) { cout << "Belum ada data kurir.\n"; return; }
     for (Kurir* k = headKurir; k; k = k->next) {
         cout << "[" << k->id << "] " << k->nama << " | " << k->wilayah << " | " << k->status

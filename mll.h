@@ -3,6 +3,8 @@
 #include "struktur.h"
 #include "ui.h"
 
+// halo
+
 Kurir* cariKurir(const string& id) {
     for (Kurir* k = headKurir; k; k = k->next)
         if (sama(k->id, id)) return k;
